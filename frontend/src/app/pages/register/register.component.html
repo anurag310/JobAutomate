@@ -1,0 +1,44 @@
+<div class="register-page animate-fade-in">
+  <div class="glass-card animate-slide-up">
+    <h2>Join JobAuto AI</h2>
+    <p class="subtitle">Create an account to start your smart job search</p>
+
+    <!-- Error Alert banner -->
+    <div class="error-banner" *ngIf="errorMessage">
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <form (submit)="onSubmit()">
+      <div class="name-row">
+        <div class="input-group">
+          <lucide-icon [name]="User" class="icon"></lucide-icon>
+          <input type="text" name="firstName" [(ngModel)]="firstName" placeholder="First Name" required [disabled]="isLoading">
+        </div>
+        <div class="input-group">
+          <lucide-icon [name]="User" class="icon"></lucide-icon>
+          <input type="text" name="lastName" [(ngModel)]="lastName" placeholder="Last Name" required [disabled]="isLoading">
+        </div>
+      </div>
+
+      <div class="input-group">
+        <lucide-icon [name]="Mail" class="icon"></lucide-icon>
+        <input type="email" name="email" [(ngModel)]="email" placeholder="Email Address" required [disabled]="isLoading">
+      </div>
+
+      <div class="input-group">
+        <lucide-icon [name]="Lock" class="icon"></lucide-icon>
+        <input type="password" name="password" [(ngModel)]="password" placeholder="Password" required [disabled]="isLoading">
+      </div>
+
+      <button type="submit" class="primary-btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Get Started</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+        <lucide-icon *ngIf="!isLoading" [name]="ArrowRight" class="btn-icon"></lucide-icon>
+      </button>
+    </form>
+
+    <p class="footer-text">
+      Already have an account? <span routerLink="/login">Sign In</span>
+    </p>
+  </div>
+</div>

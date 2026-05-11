@@ -1,0 +1,101 @@
+<div class="resume-ai fade-in">
+  <div class="header">
+    <h1>Resume AI Optimizer</h1>
+    <p>Configure automated job tracking and fine-tune your OpenAI candidate profiling algorithm.</p>
+  </div>
+
+  <div class="main-layout" *ngIf="!isLoading">
+    <!-- Left panel: Form parameters -->
+    <div class="card panel-form">
+      <div class="panel-header">
+        <lucide-icon [name]="Sliders" class="header-icon"></lucide-icon>
+        <h3>Match Parameters</h3>
+      </div>
+
+      <div class="alert-box success" *ngIf="saveSuccess">
+        <lucide-icon [name]="CheckCircle"></lucide-icon>
+        <span>Parameters saved successfully!</span>
+      </div>
+
+      <div class="alert-box error" *ngIf="errorMessage">
+        <lucide-icon [name]="AlertCircle"></lucide-icon>
+        <span>{{ errorMessage }}</span>
+      </div>
+
+      <form (submit)="onSavePreferences()">
+        <!-- Auto apply switch toggle -->
+        <div class="toggle-group">
+          <div class="toggle-text">
+            <h4>Autonomous Auto-Apply (n8n)</h4>
+            <p>Allow the platform to automatically submit your profile vector when matching >90% similarity.</p>
+          </div>
+          <button type="button" class="switch-btn" (click)="autoApply = !autoApply" [ngClass]="{'active': autoApply}">
+            <div class="switch-handle"></div>
+          </button>
+        </div>
+
+        <!-- Target salary slider -->
+        <div class="range-group">
+          <div class="range-text">
+            <h4>Target Minimum Salary</h4>
+            <span class="range-value">${{ minSalary | number }}</span>
+          </div>
+          <input type="range" min="40000" max="250000" step="5000" [(ngModel)]="minSalary" name="minSalary" class="slider-control">
+          <div class="range-labels">
+            <span>$40k</span>
+            <span>$120k</span>
+            <span>$250k</span>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary submit-btn" [disabled]="isSaving">
+          <span *ngIf="!isSaving">Save Configurations</span>
+          <span *ngIf="isSaving" class="spinner"></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Right panel: Extract summary and skills tags -->
+    <div class="card panel-preview">
+      <div class="panel-header">
+        <lucide-icon [name]="Sparkles" class="header-icon sparkles"></lucide-icon>
+        <h3>AI Skills Matrix</h3>
+      </div>
+
+      <div class="upload-zone" *ngIf="skills.length === 0 && !isUploading">
+        <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" accept=".pdf">
+        <lucide-icon [name]="Upload" class="upload-icon" (click)="fileInput.click()"></lucide-icon>
+        <h4>No profile data found</h4>
+        <p>Drop your latest resume PDF here to parse skills and unlock similarity score matches.</p>
+        <button class="btn-outline-indigo" (click)="fileInput.click()">Select File</button>
+      </div>
+
+      <div class="processing-spinner" *ngIf="isUploading">
+        <div class="spinner-circle"></div>
+        <h4>AI is extracting profile traits...</h4>
+        <p>Structuring qualification tokens inside vector database.</p>
+      </div>
+
+      <div class="skills-showcase" *ngIf="skills.length > 0 && !isUploading">
+        <p class="preview-desc">The following skill keywords were successfully parsed from your PDF. Our system uses these parameters during semantic cosine matching.</p>
+        <div class="tag-grid">
+          <span class="skill-tag" *ngFor="let skill of skills">
+            {{ skill }}
+          </span>
+        </div>
+
+        <div class="action-footer">
+          <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" accept=".pdf">
+          <button class="btn-outline-indigo" (click)="fileInput.click()">
+            <lucide-icon [name]="Upload"></lucide-icon> Re-upload Resume
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Big loading spinner -->
+  <div class="big-loader" *ngIf="isLoading">
+    <div class="ring"></div>
+  </div>
+</div>

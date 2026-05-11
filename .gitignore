@@ -1,0 +1,64 @@
+# Dependency directories
+node_modules/
+jspm_packages/
+web_modules/
+
+# Local env files
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.env
+
+# TypeScript / Build output
+dist/
+build/
+out/
+/out-tsc/
+/bazel-out/
+*.tsbuildinfo
+
+# Debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+*.log
+
+# IDEs and Editors
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+*.swo
+
+# Diagnostic reports
+report.[0-9]*.[0-9]*.[0-9]*.[0-9]*.json
+
+# OS files
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Testing and Coverage
+coverage/
+.nyc_output/
+.cypress/
+
+# Temporary / Cache folders
+.sass-cache/
+.eslintcache
+.parcel-cache
+.cache/
+.tmp/
+tmp/
+
+# Prisma local database files
+*.db
+*.db-journal

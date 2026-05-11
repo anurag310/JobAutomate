@@ -1,0 +1,90 @@
+<div class="jobs-page fade-in">
+  <div class="header">
+    <div class="title-section">
+      <h1>AI Recommended Jobs</h1>
+      <p>Discover high-relevance roles matched precisely to your qualifications using semantic vector similarity.</p>
+    </div>
+    
+    <div class="header-controls">
+      <div class="search-input">
+        <input type="text" [(ngModel)]="searchTerm" (input)="applyFilters()" placeholder="Filter by company or title...">
+      </div>
+      <button class="filter-btn" [ngClass]="{'active': filterRemoteOnly}" (click)="filterRemoteOnly = !filterRemoteOnly; applyFilters()">
+        <lucide-icon [name]="Filter"></lucide-icon>
+        Remote Only
+      </button>
+    </div>
+  </div>
+
+  <!-- Fallback/OpenAI Banner Alert (if user has not uploaded a resume yet) -->
+  <div class="card empty-ai-banner animate-pulse" *ngIf="isFallback">
+    <div class="banner-icon-box">
+      <lucide-icon [name]="Sparkles"></lucide-icon>
+    </div>
+    <div class="banner-content">
+      <h4>General Jobs Fallback Loaded</h4>
+      <p>{{ fallbackMessage }} Go to the <strong>Dashboard</strong> or <strong>Resume AI</strong> and upload your PDF to configure high-fidelity matches.</p>
+    </div>
+  </div>
+
+  <!-- Loading Skeleton -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="skeleton-card" *ngFor="let i of [1,2,3]">
+      <div class="skeleton-avatar"></div>
+      <div class="skeleton-text"></div>
+    </div>
+  </div>
+
+  <div class="jobs-layout" *ngIf="!isLoading">
+    <!-- Empty Jobs state -->
+    <div class="empty-jobs" *ngIf="filteredJobs.length === 0">
+      <lucide-icon [name]="Info" class="info-icon"></lucide-icon>
+      <h3>No matches found</h3>
+      <p>Try clearing your search terms or upload an updated resume to trigger different matches.</p>
+    </div>
+
+    <!-- Jobs Grid -->
+    <div class="jobs-list" *ngIf="filteredJobs.length > 0">
+      <div class="card job-card animate-slide-up" *ngFor="let job of filteredJobs">
+        <div class="job-main">
+          <div class="company-logo">{{ job.icon }}</div>
+          <div class="job-info">
+            <div class="title-row">
+              <h3>{{ job.title }}</h3>
+              <span class="company-name">{{ job.company }}</span>
+            </div>
+            
+            <p class="description">{{ job.description }}</p>
+
+            <div class="meta-row">
+              <span class="meta"><lucide-icon [name]="MapPin"></lucide-icon> {{ job.location }}</span>
+              <span class="meta"><lucide-icon [name]="DollarSign"></lucide-icon> {{ job.salary }}</span>
+            </div>
+            <div class="tags">
+              <span class="tag" *ngFor="let tag of job.tags">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="job-actions">
+          <div class="match-score" [style.borderColor]="job.match >= 85 ? 'rgba(16, 185, 129, 0.25)' : 'rgba(99, 102, 241, 0.2)'">
+            <span class="score-label">AI Similarity</span>
+            <span class="score-value" [style.color]="job.match >= 85 ? '#10b981' : '#6366f1'">{{ job.match }}%</span>
+            <div class="score-bar">
+              <div class="score-fill" [style.width.%]="job.match" [style.backgroundColor]="job.match >= 85 ? '#10b981' : '#6366f1'"></div>
+            </div>
+          </div>
+
+          <!-- Interactive Apply Buttons -->
+          <button class="btn-primary apply-btn" [disabled]="appliedJobIds.has(job.id)" (click)="applyToJob(job)" [ngClass]="{'applied-state': appliedJobIds.has(job.id)}">
+            <span *ngIf="!appliedJobIds.has(job.id)">Apply Now</span>
+            <span *ngIf="appliedJobIds.has(job.id)" class="applied-label">
+              <lucide-icon [name]="CheckCircle"></lucide-icon> Applied
+            </span>
+            <lucide-icon *ngIf="!appliedJobIds.has(job.id)" [name]="ChevronRight"></lucide-icon>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

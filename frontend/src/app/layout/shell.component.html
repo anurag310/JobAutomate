@@ -1,0 +1,97 @@
+<div class="shell" (click)="showNotificationsDropdown = false">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <div class="logo-icon">J</div>
+      <span class="logo-text">JobAuto AI</span>
+    </div>
+
+    <nav>
+      <a routerLink="/dashboard" routerLinkActive="active" class="nav-item">
+        <lucide-icon [name]="Dashboard"></lucide-icon>
+        <span>Dashboard</span>
+      </a>
+      <a routerLink="/jobs" routerLinkActive="active" class="nav-item">
+        <lucide-icon [name]="Jobs"></lucide-icon>
+        <span>Job Search</span>
+      </a>
+      <a routerLink="/tracker" routerLinkActive="active" class="nav-item">
+        <lucide-icon [name]="Tracker"></lucide-icon>
+        <span>Applications</span>
+      </a>
+      <a routerLink="/resume-ai" routerLinkActive="active" class="nav-item">
+        <lucide-icon [name]="AI"></lucide-icon>
+        <span>Resume AI</span>
+      </a>
+      <div class="nav-divider"></div>
+      <a (click)="logout()" class="nav-item logout-nav">
+        <lucide-icon [name]="LogOut"></lucide-icon>
+        <span>Logout</span>
+      </a>
+    </nav>
+
+    <div class="user-pill">
+      <div class="avatar">AN</div>
+      <div class="user-info">
+        <span class="name">Anurag</span>
+        <span class="plan">Pro Plan</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="main-container">
+    <!-- Top Navbar -->
+    <header class="navbar">
+      <div class="search-bar">
+        <lucide-icon [name]="Search"></lucide-icon>
+        <input type="text" placeholder="Search for jobs, companies...">
+      </div>
+
+      <div class="actions">
+        <!-- Live Notifications Dropdown Container -->
+        <div class="notifications-wrapper">
+          <button class="icon-btn" (click)="toggleNotifications(); $event.stopPropagation()">
+            <lucide-icon [name]="Bell"></lucide-icon>
+            <span class="notification-badge" *ngIf="unreadCount > 0">{{ unreadCount }}</span>
+          </button>
+
+          <!-- Dropdown Card -->
+          <div class="notifications-dropdown" *ngIf="showNotificationsDropdown" (click)="$event.stopPropagation()">
+            <div class="dropdown-header">
+              <h4>Alerts & Logs</h4>
+              <span class="clear-btn" *ngIf="unreadCount > 0">Unread ({{ unreadCount }})</span>
+            </div>
+            
+            <div class="dropdown-list">
+              <div class="notification-card" *ngFor="let item of notifications" [ngClass]="{'unread': !item.read}" (click)="markAsRead(item, $event)">
+                <div class="card-title-row">
+                  <h5>{{ item.title }}</h5>
+                  <button class="mark-read-btn" *ngIf="!item.read" (click)="markAsRead(item, $event)">
+                    <lucide-icon [name]="Check"></lucide-icon>
+                  </button>
+                </div>
+                <p>{{ item.message }}</p>
+                <span class="card-date">{{ item.createdAt | date:'shortTime' }}</span>
+              </div>
+
+              <!-- Empty Alerts State -->
+              <div class="empty-dropdown" *ngIf="notifications.length === 0">
+                <lucide-icon [name]="Bell" class="empty-bell"></lucide-icon>
+                <p>No alerts recorded yet.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="icon-btn">
+          <lucide-icon [name]="User"></lucide-icon>
+        </button>
+      </div>
+    </header>
+
+    <!-- Page Content -->
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>

@@ -1,0 +1,33 @@
+<div class="login-page animate-fade-in">
+  <div class="glass-card animate-slide-up">
+    <h2>Welcome Back</h2>
+    <p class="subtitle">Sign in to continue your journey</p>
+
+    <!-- Error Banner -->
+    <div class="error-banner" *ngIf="errorMessage">
+      <span>{{ errorMessage }}</span>
+    </div>
+
+    <form (submit)="onSubmit()">
+      <div class="input-group">
+        <lucide-icon [name]="Mail" class="icon"></lucide-icon>
+        <input type="email" name="email" [(ngModel)]="email" placeholder="Email Address" required [disabled]="isLoading">
+      </div>
+
+      <div class="input-group">
+        <lucide-icon [name]="Lock" class="icon"></lucide-icon>
+        <input type="password" name="password" [(ngModel)]="password" placeholder="Password" required [disabled]="isLoading">
+      </div>
+
+      <button type="submit" class="primary-btn" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Sign In</span>
+        <span *ngIf="isLoading" class="spinner"></span>
+        <lucide-icon *ngIf="!isLoading" [name]="ArrowRight" class="btn-icon"></lucide-icon>
+      </button>
+    </form>
+
+    <p class="footer-text">
+      Don't have an account? <span routerLink="/register">Create one</span>
+    </p>
+  </div>
+</div>

@@ -1,0 +1,98 @@
+{
+  "name": "Indeed & Naukri Job Ingestion",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 12
+            }
+          ]
+        }
+      },
+      "id": "e492c300-8cb4-4bc9-93e8-5f56b27e8574",
+      "name": "Schedule Trigger",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.1,
+      "position": [
+        250,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://rss.indeed.com/rss?q=React+Developer&l=Remote"
+      },
+      "id": "787c95a6-9764-4e32-9cb7-7fb4ba79275b",
+      "name": "Indeed RSS Feed Reader",
+      "type": "n8n-nodes-base.rssFeedRead",
+      "typeVersion": 1,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://host.docker.internal:3000/api/v1/automation/jobs",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Content-Type",
+              "value": "application/json"
+            }
+          ]
+        },
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "jobs",
+              "value": "={{ [{ title: $json.title, company: $json.creator || 'Indeed Job', description: $json.contentSnippet || $json.content, location: 'Remote', salaryRange: '$120,000 - $150,000', requirements: ['React', 'TypeScript', 'JavaScript'] }] }}"
+            }
+          ]
+        }
+      },
+      "id": "673f4bb7-7a8d-4cb8-8c17-6dbf8ab107bd",
+      "name": "Submit to JobAuto API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [
+        720,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Schedule Trigger": {
+      "main": [
+        [
+          {
+            "node": "Indeed RSS Feed Reader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Indeed RSS Feed Reader": {
+      "main": [
+        [
+          {
+            "node": "Submit to JobAuto API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}

@@ -1,0 +1,123 @@
+<div class="dashboard fade-in">
+  <!-- Dynamic Welcome Header -->
+  <div class="header">
+    <div class="header-main">
+      <h1>Hello, {{ userName }}! <span class="wave">👋</span></h1>
+      <p>Welcome back! Here is a live overview of your AI-driven job search pipeline.</p>
+    </div>
+    <div class="header-actions">
+      <input type="file" #fileInput (change)="onFileSelected($event)" style="display: none" accept=".pdf">
+      <button class="btn-primary upload-btn" (click)="fileInput.click()" [disabled]="isUploading">
+        <lucide-icon [name]="Upload"></lucide-icon>
+        Upload Resume (PDF)
+      </button>
+    </div>
+  </div>
+
+  <!-- Upload Feedback Banner -->
+  <div class="upload-feedback success-banner" *ngIf="uploadSuccess">
+    <lucide-icon [name]="CheckCircle" class="banner-icon"></lucide-icon>
+    <div class="banner-text">
+      <h4>Resume Processed!</h4>
+      <p>Your qualifications were parsed by OpenAI and synced to the database. AI Recommendations are now live!</p>
+    </div>
+  </div>
+
+  <div class="upload-feedback error-banner" *ngIf="uploadError">
+    <lucide-icon [name]="AlertCircle" class="banner-icon"></lucide-icon>
+    <div class="banner-text">
+      <h4>Processing Failed</h4>
+      <p>{{ uploadError }}</p>
+    </div>
+  </div>
+
+  <!-- Interactive Spinner Overlay while Uploading/Processing -->
+  <div class="processing-overlay" *ngIf="isUploading">
+    <div class="spinner-box">
+      <div class="ring-loader"></div>
+      <lucide-icon [name]="Sparkles" class="floating-ai-icon"></lucide-icon>
+      <h3>AI is Parsing Your Resume...</h3>
+      <p>Extracting skills, computing vector embeddings, and mapping optimal job matches.</p>
+    </div>
+  </div>
+
+  <!-- Empty State AI Alert (if no resume uploaded yet) -->
+  <div class="card empty-ai-card animate-pulse" *ngIf="!hasResume && !isUploading">
+    <div class="ai-glow-icon">
+      <lucide-icon [name]="Sparkles"></lucide-icon>
+    </div>
+    <div class="info">
+      <h3>Personalized Recommendations Locked</h3>
+      <p>We need your resume to perform semantic matching using PGVector. Upload your PDF now to unlock tailored roles with exact match scores!</p>
+      <button class="btn-outline-indigo" (click)="fileInput.click()">
+        <lucide-icon [name]="Upload"></lucide-icon> Upload Now
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats Grid -->
+  <div class="stats-grid">
+    <div class="card stat-card" *ngFor="let stat of stats">
+      <div class="icon-box" [style.backgroundColor]="stat.color + '12'">
+        <lucide-icon [name]="stat.icon" [style.color]="stat.color"></lucide-icon>
+      </div>
+      <div class="stat-info">
+        <span class="label">{{ stat.label }}</span>
+        <span class="value" [style.color]="stat.color">{{ stat.value }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- Graph Section -->
+    <div class="card graph-card">
+      <div class="card-header">
+        <h3>Application Success Rate</h3>
+        <span class="time-range">Last 30 Days</span>
+      </div>
+      <div class="graph-placeholder">
+        <svg viewBox="0 0 400 150" class="chart">
+          <path d="M0 120 Q 50 100, 100 80 T 200 40 T 300 60 T 400 20" fill="none" stroke="#6366f1" stroke-width="4" />
+          <path d="M0 120 Q 50 100, 100 80 T 200 40 T 300 60 T 400 20 V 150 H 0 Z" fill="url(#gradient)" opacity="0.1" />
+          <defs>
+            <linearGradient id="gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+              <stop offset="100%" style="stop-color:#6366f1;stop-opacity:0" />
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Recent Activity -->
+    <div class="card activity-card">
+      <div class="card-header">
+        <h3>Recent Applications</h3>
+      </div>
+      <div class="activity-list">
+        <!-- If applications exist -->
+        <div class="activity-item" *ngFor="let app of recentApps">
+          <div class="company-icon">{{ app.icon }}</div>
+          <div class="info">
+            <span class="title">{{ app.title }}</span>
+            <span class="company">{{ app.company }}</span>
+          </div>
+          <div class="meta">
+            <span class="badge" [ngClass]="{
+              'badge-success': app.status === 'Interview' || app.status === 'Offer' || app.status === 'Accepted',
+              'badge-indigo': app.status === 'Applied',
+              'badge-warning': app.status === 'Rejected'
+            }">{{ app.status }}</span>
+            <span class="date">{{ app.date }}</span>
+          </div>
+        </div>
+
+        <!-- If no applications yet -->
+        <div class="empty-list" *ngIf="recentApps.length === 0">
+          <lucide-icon [name]="Clock" class="clock-icon"></lucide-icon>
+          <p>No applications logged yet. Search for recommendations and apply to roles to track them here!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

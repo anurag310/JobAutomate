@@ -1,0 +1,128 @@
+<div class="tracker-page fade-in">
+  <div class="header">
+    <h1>Application Tracker</h1>
+    <p>Manage your application pipeline with drag-and-drop ease. Moving a card to **Interview** optimizes your AI match models.</p>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="skeleton-column" *ngFor="let i of [1,2,3,4]">
+      <div class="skeleton-header"></div>
+      <div class="skeleton-card"></div>
+    </div>
+  </div>
+
+  <div class="board" cdkDropListGroup *ngIf="!isLoading">
+    <!-- Applied Column -->
+    <div class="column">
+      <div class="column-header">
+        <span class="dot" style="background: #6366f1"></span>
+        <h3>Applied</h3>
+        <span class="count">{{ applied.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        [cdkDropListData]="applied"
+        (cdkDropListDropped)="drop($event)"
+        class="card-list"
+        data-status="Applied"
+      >
+        <div class="board-card" *ngFor="let card of applied" cdkDrag>
+          <div class="card-top">
+            <span class="company">{{ card.company }}</span>
+            <lucide-icon [name]="MoreVertical"></lucide-icon>
+          </div>
+          <h4>{{ card.title }}</h4>
+          <div class="card-footer">
+            <span class="date"><lucide-icon [name]="Calendar"></lucide-icon> {{ card.date }}</span>
+            <div class="avatar">AN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interview Column -->
+    <div class="column">
+      <div class="column-header">
+        <span class="dot" style="background: #10b981"></span>
+        <h3>Interview</h3>
+        <span class="count">{{ interview.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        [cdkDropListData]="interview"
+        (cdkDropListDropped)="drop($event)"
+        class="card-list"
+        data-status="Interview"
+      >
+        <div class="board-card" *ngFor="let card of interview" cdkDrag>
+          <div class="card-top">
+            <span class="company animate-pulse"><lucide-icon [name]="Sparkles" class="star-ai"></lucide-icon>{{ card.company }}</span>
+            <lucide-icon [name]="MoreVertical"></lucide-icon>
+          </div>
+          <h4>{{ card.title }}</h4>
+          <div class="card-footer">
+            <span class="date"><lucide-icon [name]="Calendar"></lucide-icon> {{ card.date }}</span>
+            <div class="avatar">AN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offer Column -->
+    <div class="column">
+      <div class="column-header">
+        <span class="dot" style="background: #eab308"></span>
+        <h3>Offer</h3>
+        <span class="count">{{ offer.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        [cdkDropListData]="offer"
+        (cdkDropListDropped)="drop($event)"
+        class="card-list"
+        data-status="Offer"
+      >
+        <div class="board-card" *ngFor="let card of offer" cdkDrag>
+          <div class="card-top">
+            <span class="company">{{ card.company }}</span>
+            <lucide-icon [name]="MoreVertical"></lucide-icon>
+          </div>
+          <h4>{{ card.title }}</h4>
+          <div class="card-footer">
+            <span class="date"><lucide-icon [name]="Calendar"></lucide-icon> {{ card.date }}</span>
+            <div class="avatar">AN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Rejected Column -->
+    <div class="column">
+      <div class="column-header">
+        <span class="dot" style="background: #ef4444"></span>
+        <h3>Rejected</h3>
+        <span class="count">{{ rejected.length }}</span>
+      </div>
+      <div 
+        cdkDropList
+        [cdkDropListData]="rejected"
+        (cdkDropListDropped)="drop($event)"
+        class="card-list"
+        data-status="Rejected"
+      >
+        <div class="board-card" *ngFor="let card of rejected" cdkDrag>
+          <div class="card-top">
+            <span class="company">{{ card.company }}</span>
+            <lucide-icon [name]="MoreVertical"></lucide-icon>
+          </div>
+          <h4>{{ card.title }}</h4>
+          <div class="card-footer">
+            <span class="date"><lucide-icon [name]="Calendar"></lucide-icon> {{ card.date }}</span>
+            <div class="avatar">AN</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
